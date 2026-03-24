@@ -4,6 +4,8 @@
 
 It is meant to be used inside a React app that already uses Firebase JS SDK v12+.
 
+**Repository:** [github.com/moFUNCTION/React-on-Fire](https://github.com/moFUNCTION/React-on-Fire)
+
 ---
 
 ## Requirements
