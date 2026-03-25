@@ -82,7 +82,7 @@ export const useBatchUpdate = ({
         $collection: collectionName,
         isCollectionGroup,
       }),
-    [firestore, collectionName, isCollectionGroup]
+    [firestore, collectionName, isCollectionGroup],
   );
 
   const batchUpdate = useCallback(
@@ -114,7 +114,7 @@ export const useBatchUpdate = ({
         throw err;
       }
     },
-    [collectionHandler, onError, onSuccess]
+    [collectionHandler],
   );
 
   const reset = useCallback(() => {
@@ -151,7 +151,7 @@ export const useBatchDelete = ({
         $collection: collectionName,
         isCollectionGroup,
       }),
-    [firestore, collectionName, isCollectionGroup]
+    [firestore, collectionName, isCollectionGroup],
   );
 
   const batchDelete = useCallback(
@@ -183,7 +183,7 @@ export const useBatchDelete = ({
         throw err;
       }
     },
-    [collectionHandler, onError, onSuccess]
+    [collectionHandler],
   );
 
   const reset = useCallback(() => {
@@ -221,7 +221,7 @@ type BatchCreateAction =
 
 const batchCreateReducer = (
   state: BatchCreateState,
-  action: BatchCreateAction
+  action: BatchCreateAction,
 ): BatchCreateState => {
   switch (action.type) {
     case "FETCH_START":
@@ -269,7 +269,7 @@ export const useBatchCreate = ({
         $collection: collectionName,
         isCollectionGroup,
       }),
-    [firestore, collectionName, isCollectionGroup]
+    [firestore, collectionName, isCollectionGroup],
   );
 
   const batchCreate = useCallback(
@@ -301,7 +301,7 @@ export const useBatchCreate = ({
         throw err;
       }
     },
-    [collectionHandler, onError, onSuccess]
+    [collectionHandler],
   );
 
   const reset = useCallback(() => {

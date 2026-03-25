@@ -105,8 +105,6 @@ export const useCollectionAggregates = ({
   );
 
   const memoWhereQueries = useStableWhereQueries(whereQueries);
-  const whereFilter =
-    memoWhereQueries.length > 0 ? memoWhereQueries : undefined;
 
   // Fetch aggregates once or subscribe to real-time changes
   const fetchAggregates = useCallback(async () => {
@@ -134,7 +132,7 @@ export const useCollectionAggregates = ({
             dispatch({ type: "FETCH_ERROR", payload: error });
             onError?.(error);
           },
-          whereFilter
+          memoWhereQueries
         );
 
         realtimeUnsubRef.current = unsubFunc;
@@ -143,7 +141,7 @@ export const useCollectionAggregates = ({
         // One-time fetch
         const data = await collectionHandler.getAggregates(
           memoAggregations,
-          whereFilter
+          memoWhereQueries
         );
 
         dispatch({ type: "FETCH_SUCCESS", payload: data });
@@ -159,7 +157,6 @@ export const useCollectionAggregates = ({
     memoWhereQueries,
     isRealtime,
     isDependantLoading,
-    onError,
   ]);
 
   // Convenience methods for specific aggregations
@@ -170,7 +167,7 @@ export const useCollectionAggregates = ({
         return 0;
       }
       dispatch({ type: "FETCH_START" });
-      const result = await collectionHandler.countDocuments(whereFilter);
+      const result = await collectionHandler.countDocuments(memoWhereQueries);
       dispatch({
         type: "FETCH_SUCCESS",
         payload: { count: result },
@@ -182,7 +179,7 @@ export const useCollectionAggregates = ({
       onError?.(err);
       return 0;
     }
-  }, [collectionHandler, whereFilter, memoWhereQueries, isDependantLoading, onError]);
+  }, [collectionHandler, memoWhereQueries, isDependantLoading]);
 
   const sum = useCallback(
     async (field: string) => {
@@ -192,7 +189,7 @@ export const useCollectionAggregates = ({
           return 0;
         }
         dispatch({ type: "FETCH_START" });
-        const result = await collectionHandler.sumField(field, whereFilter);
+        const result = await collectionHandler.sumField(field, memoWhereQueries);
         dispatch({
           type: "FETCH_SUCCESS",
           payload: { [field]: result },
@@ -205,7 +202,7 @@ export const useCollectionAggregates = ({
         return 0;
       }
     },
-    [collectionHandler, whereFilter, memoWhereQueries, isDependantLoading, onError]
+    [collectionHandler, memoWhereQueries, isDependantLoading]
   );
 
   const average = useCallback(
@@ -216,7 +213,10 @@ export const useCollectionAggregates = ({
           return 0;
         }
         dispatch({ type: "FETCH_START" });
-        const result = await collectionHandler.averageField(field, whereFilter);
+        const result = await collectionHandler.averageField(
+          field,
+          memoWhereQueries
+        );
         dispatch({
           type: "FETCH_SUCCESS",
           payload: { [field]: result },
@@ -229,7 +229,7 @@ export const useCollectionAggregates = ({
         return 0;
       }
     },
-    [collectionHandler, whereFilter, memoWhereQueries, isDependantLoading, onError]
+    [collectionHandler, memoWhereQueries, isDependantLoading]
   );
 
   // Stop real-time listener

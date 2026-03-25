@@ -1,6 +1,6 @@
 {
   "name": "react-on-fire",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "React hooks and helpers for Firebase (Firestore, Auth, Storage, FCM)",
   "license": "ISC",
   "author": "Mohamed Hassan",

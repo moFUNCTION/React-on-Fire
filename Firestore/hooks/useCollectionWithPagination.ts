@@ -299,7 +299,7 @@ export const useCollectionWithPagination = ({
       dispatch({ type: "FETCH_ERROR", payload: err.message });
       onError?.(err);
     }
-  }, [createQueryBase, onError, pageSize, state.loading]);
+  }, [createQueryBase, pageSize, state.loading]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (

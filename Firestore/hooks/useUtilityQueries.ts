@@ -99,7 +99,7 @@ export const useCheckCollectionExists = ({
       onError?.(err);
       throw err;
     }
-  }, [collectionHandler, onError]);
+  }, [collectionHandler]);
 
   return {
     exists: state.data,
@@ -143,7 +143,7 @@ export const useGetCollectionSize = ({
       onError?.(err);
       throw err;
     }
-  }, [collectionHandler, onError]);
+  }, [collectionHandler]);
 
   return {
     size: state.data,
@@ -196,7 +196,7 @@ export const useGetDistinctValues = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {
@@ -252,7 +252,7 @@ export const useGetDocumentsWithFields = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {
@@ -302,7 +302,7 @@ export const useExportCollectionAsJSON = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {
@@ -353,7 +353,7 @@ export const useGenericQuery = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {
@@ -417,7 +417,7 @@ export const useGetDocumentsInRange = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {
@@ -479,7 +479,7 @@ export const useGetOrderedDocuments = ({
         throw err;
       }
     },
-    [collectionHandler, onError]
+    [collectionHandler]
   );
 
   return {

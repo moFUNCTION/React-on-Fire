@@ -168,7 +168,7 @@ export const useSearchByField = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -197,7 +197,7 @@ export const useSearchByField = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams || state.data.length === 0) return;
@@ -222,7 +222,7 @@ export const useSearchByField = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -327,7 +327,7 @@ export const useSearchByPrefix = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -356,7 +356,7 @@ export const useSearchByPrefix = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -381,7 +381,7 @@ export const useSearchByPrefix = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -487,7 +487,7 @@ export const useSearchByNumericRange = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -517,7 +517,7 @@ export const useSearchByNumericRange = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -543,7 +543,7 @@ export const useSearchByNumericRange = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -649,7 +649,7 @@ export const useSearchByDateRange = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -679,7 +679,7 @@ export const useSearchByDateRange = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -705,7 +705,7 @@ export const useSearchByDateRange = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -817,7 +817,7 @@ export const useSearchByComparison = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -863,7 +863,7 @@ export const useSearchByComparison = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -903,7 +903,7 @@ export const useSearchByComparison = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -1029,7 +1029,7 @@ export const useAdvancedSearch = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName],
+    [collectionHandler, pageSize, collectionName],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -1057,7 +1057,7 @@ export const useAdvancedSearch = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -1081,7 +1081,7 @@ export const useAdvancedSearch = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -1184,7 +1184,7 @@ export const useSearchByArrayContains = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -1213,7 +1213,7 @@ export const useSearchByArrayContains = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -1238,7 +1238,7 @@ export const useSearchByArrayContains = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
@@ -1341,7 +1341,7 @@ export const useSearchByOrCondition = ({
         onError?.(error instanceof Error ? error : new Error(errorMessage));
       }
     },
-    [collectionHandler, pageSize, onError, collectionName, isDependantLoading],
+    [collectionHandler, pageSize, collectionName, isDependantLoading],
   );
 
   const handleGetNextPage = useCallback(async () => {
@@ -1370,7 +1370,7 @@ export const useSearchByOrCondition = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, state.data, pageSize, collectionHandler, onError]);
+  }, [searchParams, JSON.stringify(state.data), pageSize, collectionHandler]);
 
   const handleGetPreviousPage = useCallback(async () => {
     if (!searchParams) return;
@@ -1395,7 +1395,7 @@ export const useSearchByOrCondition = ({
       dispatch({ type: "FETCH_ERROR", payload: errorMessage });
       onError?.(error instanceof Error ? error : new Error(errorMessage));
     }
-  }, [searchParams, pageSize, collectionHandler, onError]);
+  }, [searchParams, pageSize, collectionHandler]);
 
   const pagesCount = useMemo(() => {
     return totalCountRef.current > 0
